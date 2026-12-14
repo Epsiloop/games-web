@@ -20,12 +20,12 @@
    ========================================================= */
 window.GAMES = [
   {
-    id: "party-games",
-    title: "Party Games",
+    id: "zuvy",
+    title: "Zuvy",
     tagline: "One phone, six party games: Crocodile, Who Am I?, Mafia, Spy, Forbidden Words and Two Truths and a Lie.",
     genres: ["Party"],
     status: "processing",
-    cover: "covers/party-games.png",
+    cover: "covers/zuvy.png",
     confetti: true,
     hue: 345,
     year: 2026,
