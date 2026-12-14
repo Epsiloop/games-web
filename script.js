@@ -36,7 +36,7 @@ observe(document);
 
 // ---------- Catalog ----------
 const GAMES=window.GAMES||[];
-const STATUS={live:['Live','success'],beta:['Beta','warning'],processing:['In review','brand'],soon:['Coming soon','info']};
+const STATUS={live:['Live','success'],beta:['Beta','warning'],soon:['Coming soon','info']};
 const el={grid:document.getElementById('games'),q:document.getElementById('q'),genres:document.getElementById('genres'),
   status:document.getElementById('status'),empty:document.getElementById('empty'),count:document.getElementById('count'),reset:document.getElementById('reset')};
 const state={q:'',status:'all',genre:'all'};
@@ -44,9 +44,9 @@ const state={q:'',status:'all',genre:'all'};
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
 function card(g){
-  const [label,tone]=STATUS[g.status]||STATUS.soon;
-  const processing=g.status==='processing';
-  const link=g.url||(processing?`privacy.html#${g.id}`:'');
+  const st=STATUS[g.status];
+  const badge=st?`<span class="game__status ep-badge ep-badge--dot ep-badge--${st[1]}">${st[0]}</span>`:'';
+  const link=g.url||(g.privacy&&g.privacy.url)||'';
   const playable=g.status!=='soon'&&link;
   const tag=playable?'a':'div';
   const href=playable?` href="${esc(link)}"`:'';
@@ -57,13 +57,13 @@ function card(g){
     return `<i style="--dx:${Math.round(Math.cos(a)*d*1.3)}px;--dy:${Math.round(Math.sin(a)*d)}px;--r:${(i*83%720)-360}deg;--c:${colors[i%5]};--t:${(i%6)*30}ms;--w:${i%3?6:10}px"></i>`}).join('')}</span>`:'';
   const cover=g.cover?`<img src="${esc(g.cover)}" alt="" loading="lazy">${confetti}`:`<span class="game__letter" aria-hidden="true">${esc(g.title.trim().charAt(0).toUpperCase())}</span>`;
   const meta=[...(g.genres||[]).map(t=>`<span class="ep-badge">${esc(t)}</span>`),g.year?`<span class="ep-badge">${esc(g.year)}</span>`:''].join('');
-  return `<${tag} class="ep-card ep-card--interactive game game--${esc(g.status)} reveal"${href} style="--h:${hue}">
-    <div class="game__cover">${cover}<span class="game__status ep-badge ep-badge--dot ep-badge--${tone}">${label}</span></div>
+  return `<${tag} class="ep-card ep-card--interactive game${g.status?` game--${esc(g.status)}`:''} reveal"${href} style="--h:${hue}">
+    <div class="game__cover">${cover}${badge}</div>
     <div class="game__body">
       <h3 class="ep-card__title">${esc(g.title)}</h3>
       <p>${esc(g.tagline||'')}</p>
       <div class="game__meta">${meta}</div>
-      <span class="game__cta">${playable?(processing?'Details →':'Play →'):'In development'}</span>
+      <span class="game__cta">${playable?(g.url?'Play →':'Details →'):'In development'}</span>
     </div>
   </${tag}>`;
 }
@@ -121,10 +121,11 @@ if(pg&&window.GAMES){
     const p=g.privacy||{},d=p.data||[];
     const body=d.length
       ?`<ul>${d.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`
+      :p.url?''
       :`<p>${g.status==='soon'?'This game is not released yet and collects no data. Its privacy policy will be published here before launch.':'No privacy details have been published for this game yet. Contact us at <a href="mailto:info@epsiloop.io">info@epsiloop.io</a>.'}</p>`;
-    const link=p.url?`<p><a href="${e(p.url)}" target="_blank" rel="noopener">Read the full ${e(g.title)} privacy policy &rarr;</a></p>`:'';
+    const link=p.url?`<p><a href="${e(p.url)}">Read the full ${e(g.title)} privacy policy &rarr;</a></p>`:'';
     const upd=p.updated?`<p class="game-privacy__meta">Last updated: ${e(p.updated)}</p>`:'';
-    return `<article class="game-privacy" id="${e(g.id)}"><h3>${e(g.title)} <span class="ep-badge">${e(g.status)}</span></h3>${body}${link}${upd}</article>`;
+    return `<article class="game-privacy" id="${e(g.id)}"><h3>${e(g.title)}${g.status?` <span class="ep-badge">${e(g.status)}</span>`:''}</h3>${body}${link}${upd}</article>`;
   }).join('');
 }
 document.getElementById('y').textContent=new Date().getFullYear();

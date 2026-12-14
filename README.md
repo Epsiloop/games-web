@@ -27,4 +27,4 @@ Open `index.html` in a browser, or `python3 -m http.server` in this folder.
 ## Privacy per game
 
 `privacy.html` lists every game from `games-data.js`. Give each game a `privacy` field
-(`data`: short lines on what it collects, `url`: its full policy, `updated`: date) — see the top of `games-data.js`.
+(`url`: its own policy page such as `privacy/<id>/index.html`, or `data`: short lines on what it collects; `updated`: date) — see the top of `games-data.js`.
