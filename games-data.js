@@ -9,9 +9,12 @@
    genres    array of strings — they become the filter chips
    status    "live" | "beta" | "soon"; omit for no badge (card links to url, else privacy.url)
    url       where the game project is hosted (omit while status is "soon")
+   page      optional details page on this site, e.g. "zuvy/index.html" (used when there is no url)
    cover     optional image path, e.g. "covers/my-game.png"
+   icon      optional square app icon, shown as a circle on the card (instead of cover)
    hue       optional 0–360, tints the generated cover when there is no image
    year      optional release year
+   stores    optional download buttons: { google: "<Play Store url>", apple: "<App Store url>" }
    privacy   per-game privacy info shown on privacy.html:
              { url:  "/privacy/<id>/",  // the game's full policy (optional)
                data: ["What the game collects, one short line each"],  // plain-language summary
@@ -22,12 +25,18 @@ window.GAMES = [
   {
     id: "zuvy",
     title: "Zuvy",
-    tagline: "One phone, six party games: Crocodile, Who Am I?, Mafia, Spy, Forbidden Words and Two Truths and a Lie.",
+    tagline: "One phone, seven party games: Crocodile, Who Am I?, Mafia, Spy, Forbidden Words, Two Truths and a Lie and Draw It!",
     genres: ["Party"],
+    page: "zuvy/index.html",
+    icon: "zuvy/images/icon.webp",
     cover: "covers/zuvy.png",
     confetti: true,
     hue: 345,
     year: 2026,
+    stores: {
+      google: "https://play.google.com/store/apps/details?id=app.softsav.partygame",
+      apple: "https://apps.apple.com/us/app/zuvy-unforgettable-moments/id6831660161"
+    },
     privacy: {
       url: "/privacy/zuvy/",
       updated: "2026-11-09"

@@ -43,19 +43,31 @@ const state={q:'',status:'all',genre:'all'};
 
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
+const STORES={
+  apple:['Download on the','App Store','<path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8s-1.7-.8-2.9-.8c-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.800.7 1.1 1.6 2.200 2.7 2.2 1.100 0 1.500-.700 2.800-.700s1.700.7 2.800.7c1.200 0 1.900-1.100 2.600-2.100.8-1.200 1.2-2.400 1.2-2.5 0 0-2.100-.8-2.100-3.5zM14.300 6.2c.6-.7 1-1.700.9-2.7-.9 0-1.900.6-2.500 1.3-.6.6-1.100 1.600-.9 2.600 1 .1 1.9-.5 2.500-1.200z"/>'],
+  google:['Get it on','Google Play','<path d="M4 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C4.900 2.300 4 2.8 4 3.600z"/>']
+};
+const storeButtons=g=>Object.entries(STORES).filter(([k])=>g.stores&&g.stores[k]).map(([k,[small,name,icon]])=>
+  `<a class="store" href="${esc(g.stores[k])}" target="_blank" rel="noopener noreferrer" aria-label="${small} ${name}: ${esc(g.title)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg><span><small>${small}</small>${name}</span></a>`).join('');
+
 function card(g){
   const st=STATUS[g.status];
   const badge=st?`<span class="game__status ep-badge ep-badge--dot ep-badge--${st[1]}">${st[0]}</span>`:'';
-  const link=g.url||(g.privacy&&g.privacy.url)||'';
+  const link=g.url||g.page||(g.privacy&&g.privacy.url)||'';
   const playable=g.status!=='soon'&&link;
-  const tag=playable?'a':'div';
-  const href=playable?` href="${esc(link)}"`:'';
+  const stores=storeButtons(g);
+  // Links can't nest, so a card with store buttons is a plain box with its own links inside.
+  const tag=playable&&!stores?'a':'div';
+  const href=tag==='a'?` href="${esc(link)}"`:'';
+  const label=playable?(g.url?'Play →':'Details →'):'In development';
+  const cta=playable&&stores?`<a class="game__cta" href="${esc(link)}">${label}</a>`:`<span class="game__cta">${label}</span>`;
   const hue=Number.isFinite(g.hue)?g.hue:345;
   const colors=['#ff3d9a','#2fa8ff','#ffc83d','#ff7a59','#7be0a0'];
   const confetti=g.confetti?`<span class="game__confetti" aria-hidden="true">${Array.from({length:18},(_,i)=>{
     const a=(-100+i*(120/17)+(i%2?6:-6))*Math.PI/180, d=110+(i*37%90);
     return `<i style="--dx:${Math.round(Math.cos(a)*d*1.3)}px;--dy:${Math.round(Math.sin(a)*d)}px;--r:${(i*83%720)-360}deg;--c:${colors[i%5]};--t:${(i%6)*30}ms;--w:${i%3?6:10}px"></i>`}).join('')}</span>`:'';
-  const cover=g.cover?`<img src="${esc(g.cover)}" alt="" loading="lazy">${confetti}`:`<span class="game__letter" aria-hidden="true">${esc(g.title.trim().charAt(0).toUpperCase())}</span>`;
+  const image=g.icon||g.cover;
+  const cover=image?`<img${g.icon?' class="game__icon"':''} src="${esc(image)}" alt="" loading="lazy">${confetti}`:`<span class="game__letter" aria-hidden="true">${esc(g.title.trim().charAt(0).toUpperCase())}</span>`;
   const meta=[...(g.genres||[]).map(t=>`<span class="ep-badge">${esc(t)}</span>`),g.year?`<span class="ep-badge">${esc(g.year)}</span>`:''].join('');
   return `<${tag} class="ep-card ep-card--interactive game${g.status?` game--${esc(g.status)}`:''} reveal"${href} style="--h:${hue}">
     <div class="game__cover">${cover}${badge}</div>
@@ -63,7 +75,8 @@ function card(g){
       <h3 class="ep-card__title">${esc(g.title)}</h3>
       <p>${esc(g.tagline||'')}</p>
       <div class="game__meta">${meta}</div>
-      <span class="game__cta">${playable?(g.url?'Play →':'Details →'):'In development'}</span>
+      ${stores?`<div class="game__stores">${stores}</div>`:''}
+      ${cta}
     </div>
   </${tag}>`;
 }

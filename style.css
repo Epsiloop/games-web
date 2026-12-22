@@ -37,10 +37,11 @@ body{overflow-x:hidden}
     linear-gradient(135deg,hsl(var(--h) 70% 22%),hsl(var(--h) 60% 10%))}
 .game__cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .game__cover img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.game:hover .game__cover img,.game:focus-visible .game__cover img{transform:scale(1.08)}
+.game:hover .game__cover img,.game:focus-within .game__cover img{transform:scale(1.08)}
+.game__cover img.game__icon{position:static;width:45%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .game__confetti{position:absolute;left:50%;top:47%;width:0;height:0;pointer-events:none}
 .game__confetti i{position:absolute;left:0;top:0;width:var(--w);height:5px;border-radius:3px;background:var(--c);opacity:0}
-.game:hover .game__confetti i,.game:focus-visible .game__confetti i{animation:confetti-pop 1s var(--t) cubic-bezier(.15,.7,.3,1) both}
+.game:hover .game__confetti i,.game:focus-within .game__confetti i{animation:confetti-pop 1s var(--t) cubic-bezier(.15,.7,.3,1) both}
 @keyframes confetti-pop{
   0%{opacity:0;transform:translate(0,0) rotate(0) scale(.3)}
   15%{opacity:1}
@@ -53,7 +54,16 @@ body{overflow-x:hidden}
 .game__body .ep-card__title{margin:0}
 .game__body p{margin:0;color:var(--ep-text-muted);font-size:var(--ep-text-sm)}
 .game__meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
-.game__cta{display:inline-block;margin-top:12px;color:var(--ep-accent);font-size:var(--ep-text-sm)}
+.game__cta{display:inline-block;align-self:flex-start;text-decoration:none;margin-top:12px;color:var(--ep-accent);font-size:var(--ep-text-sm)}
+div.game{cursor:default}
+/* .ep-empty sets display:grid, which would otherwise override the hidden attribute */
+.ep-empty[hidden]{display:none}
+a.game__cta::after{content:"";position:absolute;inset:0;z-index:1}
+.game__stores{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.store{flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid var(--ep-border-strong);background:#000;color:#fff;text-decoration:none;font:600 .95rem/1.15 var(--ep-font-body);white-space:nowrap;transition:border-color .2s,transform .2s}
+.store:hover,.store:focus-visible{border-color:var(--ep-accent);transform:translateY(-2px)}
+.store svg{width:22px;height:22px;flex:none}
+.store small{display:block;font-size:.65rem;font-weight:400;opacity:.8}
 .game--soon{cursor:default}
 .game--soon .game__cta{color:var(--ep-text-faint)}
 .game--soon:hover{transform:none;border-color:var(--ep-border)}
@@ -117,3 +127,23 @@ footer{text-align:center;color:var(--ep-text-muted);padding:40px 20px;border-top
 .social a:hover,.social a:focus-visible{transform:translateY(-3px);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:0 8px 26px color-mix(in srgb,var(--c) 40%,transparent)}
 .social a:hover svg{color:var(--c);transform:scale(1.15) rotate(-6deg)}
 @media(max-width:520px){.social a span{display:none}.social a{padding:11px}.social a svg{width:22px;height:22px}}
+
+/* Game details page (zuvy/) */
+.zv-hero{text-align:center;padding-top:130px}
+.zv-end{padding-top:60px}
+.zv-icon{border-radius:26px;margin-bottom:20px;box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.zv-lead{max-width:600px;margin:18px auto 28px}
+.zv-stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.zv-stores .store{flex:0 1 200px}
+.zv-wide{display:block;width:100%;max-width:900px;height:auto;margin:48px auto 0;border-radius:20px;border:1px solid var(--ep-border)}
+.zv-grid{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.zv-grid>li{flex:1 1 230px;max-width:340px}
+.zv-grid p{color:var(--ep-text-muted);font-size:var(--ep-text-sm)}
+.zv-game{display:flex;flex-direction:column;align-items:center;text-align:center}
+.zv-game img{width:140px;height:140px;object-fit:contain}
+.zv-game .ep-badge{margin-top:auto}
+.zv-shots{list-style:none;margin:28px 0 0;padding:0 0 16px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
+.zv-shots li{flex:0 0 min(260px,72vw);scroll-snap-align:start}
+.zv-shots img{display:block;width:100%;height:auto;border-radius:18px}
+.zv-links{margin-top:28px;color:var(--ep-text-muted)}
+.zv-links a{color:var(--ep-accent)}
