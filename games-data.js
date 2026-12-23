@@ -25,7 +25,7 @@ window.GAMES = [
   {
     id: "zuvy",
     title: "Zuvy",
-    tagline: "One phone, seven party games: Crocodile, Who Am I?, Mafia, Spy, Forbidden Words, Two Truths and a Lie and Draw It!",
+    tagline: "One phone, twelve party games: Alias, Crocodile, Who Am I?, Mafia, Spy, Forbidden Words, Two Truths and a Lie, Draw It, Mind Dial, Would You Rather, Never Have I Ever and Most Likely To.",
     genres: ["Party"],
     page: "zuvy/index.html",
     icon: "zuvy/images/icon.webp",
