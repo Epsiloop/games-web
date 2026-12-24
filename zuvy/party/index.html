@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-TGGK56BC");</script>
+  <!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zuvy — Pass the phone. Start the party.</title>
+<meta name="description" content="12 party games on one phone. Free on iOS and Android, works offline.">
+<meta name="theme-color" content="#800020">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://games.epsiloop.io/zuvy/party/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zuvy — Pass the phone. Start the party.">
+<meta property="og:description" content="12 party games on one phone. Free on iOS and Android, works offline.">
+<meta property="og:url" content="https://games.epsiloop.io/zuvy/party/">
+<meta property="og:image" content="https://games.epsiloop.io/zuvy/images/banner.webp">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://games.epsiloop.io/zuvy/images/banner.webp">
+<link rel="icon" href="../images/icon.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="party.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TGGK56BC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+  <section class="hero">
+    <div class="card" id="card">
+      <div class="stage">
+        <div class="orbit" id="orbit" aria-hidden="true"></div>
+        <button class="logo" id="logo" type="button" aria-label="Throw confetti">
+          <img src="../images/icon.webp" alt="Zuvy logo" width="256" height="256">
+        </button>
+      </div>
+      <h1 aria-label="Zuvy"><span aria-hidden="true">Z</span><span aria-hidden="true">u</span><span aria-hidden="true">v</span><span aria-hidden="true">y</span></h1>
+      <p class="slogan">Pass the phone. Start the party.</p>
+      <p class="desc">Got friends? Got one phone? Twelve party games, zero setup. Act, bluff, draw and accuse your best friend of being the spy.</p>
+      <ul class="pills">
+        <li><i class="e tada">🎉</i> 12 games</li><li><i class="e flip">🆓</i> Free with ads</li><li><i class="e fly">✈️</i> Works offline</li><li><i class="e spinny">🌍</i> 11 languages</li>
+      </ul>
+      <div class="stores" data-stores></div>
+      <p class="hint">Tap anywhere for confetti <i class="e tada">🎊</i></p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+  <section class="block">
+    <h2>What are we playing tonight?</h2>
+    <p class="sub">Spin it. Then try a mini round right here.</p>
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel" id="wheel" aria-hidden="true"></div>
+      <button class="spin" id="spin" type="button">SPIN</button>
+    </div>
+    <div class="result" id="result" aria-live="polite">
+      <p class="muted">Your fate is one spin away.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Meet the crew</h2>
+    <p class="sub">Twelve games. Poke one.</p>
+    <ul class="crew" id="crew"></ul>
+  </section>
+
+  <section class="block">
+    <h2>See the chaos</h2>
+    <p class="sub">Swipe through real screens.</p>
+    <ul class="shots" tabindex="0" aria-label="Zuvy screenshots, scroll sideways">
+      <li><img src="../images/shot-menu.webp" alt="Zuvy main menu" width="540" height="960" loading="lazy"></li>
+      <li><img src="../images/shot-crocodile.webp" alt="Crocodile round" width="540" height="960" loading="lazy"></li>
+      <li><img src="../images/shot-who-am-i.webp" alt="Who Am I? round" width="540" height="960" loading="lazy"></li>
+      <li><img src="../images/shot-forbidden-words.webp" alt="Forbidden Words round" width="540" height="960" loading="lazy"></li>
+      <li><img src="../images/shot-spy.webp" alt="Spy role reveal" width="540" height="960" loading="lazy"></li>
+      <li><img src="../images/shot-mafia.webp" alt="Mafia role reveal" width="540" height="960" loading="lazy"></li>
+    </ul>
+  </section>
+
+  <section class="block end">
+    <img class="banner" src="../images/banner.webp" alt="Zuvy: pass the phone, start the party" width="1024" height="500" loading="lazy">
+    <h2>Your next party is one tap away</h2>
+    <div class="stores" data-stores></div>
+    <button class="share" id="share" type="button"><i class="e tada">📣</i> Share with your friends</button>
+  </section>
+</main>
+
+<footer>
+  <a href="https://games.epsiloop.io/"><img src="../../logo.svg" alt="" width="22" height="22"> Epsiloop Games</a>
+  <a href="../index.html">All 12 games</a>
+  <a href="../../privacy/zuvy/index.html">Privacy</a>
+  <a href="mailto:info@epsiloop.io">Contact</a>
+</footer>
+
+<div class="dock" id="dock"><img src="../images/icon.webp" alt="" width="44" height="44"><b>Zuvy<small>Free party games</small></b><a id="dockGet" data-store="google" href="#">Get it</a></div>
+
+<script src="party.js"></script>
+</body>
+</html>
